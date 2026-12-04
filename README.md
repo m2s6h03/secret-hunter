@@ -2,6 +2,8 @@
 
 SecretHunter is a small command line tool that scans a folder for secrets you probably didn't mean to commit, like API keys and hardcoded passwords. It's a single Python file with no dependencies, and it prints a score at the end so you can see at a glance how bad (or good) things look.
 
+<img width="752" height="662" alt="Screenshot 2026-12-04 185007" src="https://github.com/user-attachments/assets/0f1918b2-1604-449d-be02-d7753f681471" />
+
 I built it because I wanted a quick way to sanity check a project before pushing it to GitHub, without setting up a full-blown security tool.
 
 ## What it looks for
