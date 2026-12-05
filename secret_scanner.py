@@ -52,6 +52,11 @@ BANNER = rf"""{GREEN}{BOLD}
 """
 
 
+def redact(line: str, regex: re.Pattern) -> str:
+    """Mask every match of `regex` in `line`, keeping only the first 4 characters."""
+    return regex.sub(lambda m: m.group(0)[:4] + "…[redacted]", line)
+
+
 def truncate(line: str) -> str:
     line = line.strip()
     if len(line) > MAX_LINE_LEN:
@@ -68,7 +73,7 @@ def is_binary(path: str) -> bool:
         return True
 
 
-def scan_file(path: str):
+def scan_file(path: str, show_secrets: bool = False):
     """Yield (line_number, vuln_type, emoji, line) for each finding in a file."""
     try:
         if is_binary(path):
@@ -77,7 +82,8 @@ def scan_file(path: str):
             for lineno, line in enumerate(f, start=1):
                 for name, emoji, regex in PATTERNS:
                     if regex.search(line):
-                        yield lineno, name, emoji, line
+                        shown = line if show_secrets else redact(line, regex)
+                        yield lineno, name, emoji, shown
     except (PermissionError, OSError):
         # Can't read it? Skip quietly.
         return
@@ -112,6 +118,11 @@ def main():
         default=".",
         help="Directory to scan (default: current directory)",
     )
+    parser.add_argument(
+        "--show-secrets",
+        action="store_true",
+        help="Print matches unredacted (default: secrets are masked)",
+    )
     args = parser.parse_args()
 
     root = args.directory
@@ -130,7 +141,7 @@ def main():
 
     for path in walk_files(root, self_path):
         files_scanned += 1
-        for lineno, vuln, emoji, line in scan_file(path):
+        for lineno, vuln, emoji, line in scan_file(path, args.show_secrets):
             findings += 1
             print(f"{RED}{BOLD}🚨 VULNERABILITY DETECTED{RESET}")
             print(f"  {MAGENTA}📂 File  :{RESET} {path}")

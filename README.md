@@ -48,6 +48,9 @@ python secret_scanner.py ./my-project
 
 # scan with an absolute path
 python secret_scanner.py /home/you/projects/app
+
+# show matches unredacted (default is masked)
+python secret_scanner.py ./my-project --show-secrets
 ```
 
 ## Try it on the demo
@@ -88,7 +91,7 @@ jobs:
 ## Good to know
 
 - It's regex based, so you'll get the occasional false positive and it will miss secrets that don't fit these patterns.
-- The matched line is truncated, but a short secret can still show up in full in the output. Think twice before pasting scan results somewhere public.
+- Matches are redacted in the output (only the first 4 characters of a secret are shown), so scan results are safer to share. Use `--show-secrets` if you want the full match, and be careful where you paste that.
 - If you find a real key that's already been committed, rotate it. Deleting the line isn't enough because it's still sitting in your git history.
 - For serious work, look at tools like [gitleaks](https://github.com/gitleaks/gitleaks) or [trufflehog](https://github.com/trufflesecurity/trufflehog). SecretHunter is meant to be a quick first pass, not a replacement.
 
