@@ -14,6 +14,9 @@ I built it because I wanted a quick way to sanity check a project before pushing
 | OpenAI key | `sk-` followed by 20 or more letters, numbers, dashes or underscores (so newer `sk-proj-` keys are caught too) |
 | Hardcoded password | a `password` variable assigned a quoted string with `=` or `:`, in any capitalization |
 | Supabase service role key | the standard HS256 JWT header, which starts with `eyJhbGciOiJIUzI1NiIs` |
+| AWS access key ID | `AKIA` or `ASIA` followed by 16 uppercase letters or digits |
+| GitHub token | classic tokens (`ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_`) and fine-grained `github_pat_` tokens |
+| Private key header | the start line of an RSA, EC, DSA, OpenSSH or PGP private key block |
 
 One thing to know about the Supabase check: that header is shared by every HS256 JWT, so it will also flag other tokens, including Supabase anon keys. Treat it as "worth a look", not as proof.
 
@@ -61,7 +64,7 @@ The `test_project` folder has a `config.py` full of fake keys so you can see the
 python secret_scanner.py ./test_project
 ```
 
-You should get 5 findings and a security score of 50/100. Each finding shows the file, the line number, what kind of secret it is, and the matching line (cut off at 60 characters so it doesn't wreck your terminal).
+You should get 8 findings and a security score of 20/100. Each finding shows the file, the line number, what kind of secret it is, and the matching line (cut off at 60 characters so it doesn't wreck your terminal).
 
 If you scan the whole repo instead, the demo file will get flagged too. That's expected, since it's literally there to be flagged.
 
@@ -99,7 +102,7 @@ jobs:
 
 - Custom patterns from a config file
 - JSON output
-- More key types (AWS, GitHub, Google)
+- More key types (Google, Slack, database connection strings)
 - An `--ignore` flag for extra paths
 
 ## License

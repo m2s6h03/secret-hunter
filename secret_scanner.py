@@ -40,6 +40,21 @@ PATTERNS = [
         "⚡",
         re.compile(r"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"),
     ),
+    (
+        "AWS Access Key ID",
+        "☁️",
+        re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
+    ),
+    (
+        "GitHub Token",
+        "🐙",
+        re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,})\b"),
+    ),
+    (
+        "Private Key Header",
+        "🔐",
+        re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY(?: BLOCK)?-----"),
+    ),
 ]
 
 BANNER = rf"""{GREEN}{BOLD}
